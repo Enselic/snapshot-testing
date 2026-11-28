@@ -22,8 +22,8 @@ pub fn assert_eq_or_update(value: impl AsRef<str>, snapshot_path: impl AsRef<std
         maybe_enable_colors();
 
         similar_asserts::assert_eq!(
-            value.as_ref(),
-            snapshot,
+            snapshot: snapshot,
+            new: value.as_ref(),
             "\n\n{}: run with env var `UPDATE_SNAPSHOTS=yes` to update snapshots\n",
             console::style("help").cyan()
         );
